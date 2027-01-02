@@ -309,7 +309,7 @@ describe('the AH2 hub tests', () => {
   it('test_reserved_slug_refused', async () => {
     const fx = fixture();
     const before = sh(fx.clone, 'rev-parse', 'HEAD');
-    for (const slug of ['tour', 'about', '_hub', '_astro', 'api', 'exhibits']) {
+    for (const slug of ['tour', 'about', '_hub', '_astro', 'api', 'exhibits', 'media']) {
       const studio = stubStudio(fx);
       const r = await hub(fx, ['publish', slug], { studio, prs: stubPrs(fx), web: stubWeb() });
       expect(r.code).toBe(5);
