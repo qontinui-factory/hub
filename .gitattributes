@@ -1,0 +1,9 @@
+# The style files keep LF, as design-kit writes them, also in a Windows checkout.
+design/*.json text eol=lf
+design/kit/*.json text eol=lf
+src/design/** text eol=lf
+
+# design/assets.json records the hash of each media file, so git must never
+# change a byte of one. These are the text formats among them.
+*.svg -text
+**/video/**/*.json -text
