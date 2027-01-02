@@ -1,0 +1,592 @@
+{
+  "$description": "The look of build.qontinui.io, recorded from src/styles/site.css. Every colour comes from @qontinui/design-tokens, in the version package.json installs; that package is the authority the site's plan (2026-10-17-build-qontinui-io-factory-hub, Branding and visual system) names. That version states colours only, so the typeface, the sizes and the spacing are what the site shows today, and nobody decided them. An agent picked the four main colours. Their names are the token package's own; white has none there. The launch pages under public/<slug>/ have a style of their own, which qontinui-studio writes. It is not recorded here.",
+  "$extensions": {
+    "qontinui": {
+      "name": "qontinui-hub",
+      "import": [
+        {
+          "package": "@qontinui/design-tokens",
+          "groups": [
+            "color"
+          ]
+        }
+      ],
+      "main_colours": [
+        {
+          "path": "color.surface.canvas",
+          "name": "Deep Gray",
+          "used_for": "The background of every page."
+        },
+        {
+          "path": "color.surface.raised",
+          "name": "Card Gray",
+          "used_for": "The cards that hold the exhibits."
+        },
+        {
+          "path": "color.brand.primary",
+          "name": "Slate Blue",
+          "used_for": "Links, the edge of the featured exhibit and the bar beside each figure."
+        },
+        {
+          "path": "color.text.primary",
+          "name": "White",
+          "used_for": "Headings, figures and most text."
+        }
+      ],
+      "without": {
+        "color.role.accent-text": "The site sets no text on the accent colour.",
+        "color.role.field": "The site has no text field.",
+        "color.role.field-text": "The site has no text field."
+      }
+    }
+  },
+  "color": {
+    "role": {
+      "surface": {
+        "$type": "color",
+        "$value": "{color.surface.canvas}",
+        "$description": "The page background (--floor in site.css).",
+        "$extensions": {
+          "qontinui": {
+            "source": "declared"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "Text that has no quieter colour (--ink).",
+        "$extensions": {
+          "qontinui": {
+            "source": "declared"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.text.muted}",
+        "$description": "Labels, the foot of the page and what a record does not know (--ink-3). Paragraphs and links in the page's head are color.text.secondary (--ink-2).",
+        "$extensions": {
+          "qontinui": {
+            "source": "declared"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.default}",
+        "$description": "Every line and edge (--rail).",
+        "$extensions": {
+          "qontinui": {
+            "source": "declared"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.brand.primary}",
+        "$description": "The edge of the featured exhibit, its label and the bar beside each figure (--glow).",
+        "$extensions": {
+          "qontinui": {
+            "source": "declared"
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.brand.primary}",
+        "$description": "Links in the text (--glow).",
+        "$extensions": {
+          "qontinui": {
+            "source": "declared"
+          }
+        }
+      },
+      "control": {
+        "$extensions": {
+          "qontinui": {
+            "source": "undeclared",
+            "reason": "The site draws no button. The play button and the progress bar under a scene belong to the player of @qontinui/studio-scenes."
+          }
+        }
+      },
+      "control-text": {
+        "$extensions": {
+          "qontinui": {
+            "source": "undeclared",
+            "reason": "The site draws no button. The play button and the progress bar under a scene belong to the player of @qontinui/studio-scenes."
+          }
+        }
+      }
+    }
+  },
+  "type": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "All text that is not code. The site ships no font file for it, so a visitor without Inter sees the device's own typeface. The installed token package states no typeface.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "mono": {
+        "$extensions": {
+          "qontinui": {
+            "source": "undeclared",
+            "reason": "The stylesheet names none. Code shows in the browser's own code typeface."
+          }
+        }
+      }
+    },
+    "scale": {
+      "label": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "The labels over the figures and the word Featured.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "note": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        },
+        "$description": "Small text: what a record does not know, the links to a launch page, the record check and the foot of the page.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "The words \"not recorded\" in the place of a figure.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "figure": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.4,
+          "unit": "rem"
+        },
+        "$description": "A figure of the counter board.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "headline-min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.8,
+          "unit": "rem"
+        },
+        "$description": "The headline of the start page on a narrow window. Between the two sizes it is 4 percent of the window's width.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "headline-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.6,
+          "unit": "rem"
+        },
+        "$description": "The headline of the start page on a wide window.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$description": "The second half of the site's name.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$description": "The first half of the site's name.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      }
+    },
+    "leading": {
+      "body": {
+        "$type": "number",
+        "$value": 1.55,
+        "$description": "All text.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      }
+    },
+    "tracking": {
+      "name": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.02,
+          "unit": "em"
+        },
+        "$description": "The site's name.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "label": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.06,
+          "unit": "em"
+        },
+        "$description": "The labels over the figures and the word Featured.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      }
+    }
+  },
+  "space": {
+    "scale": {
+      "0-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Between a label and its figure.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Between two inspection stamps.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "1-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$description": "Between and inside the rows of what a record does not know.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Between and inside the rows of the line.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "2-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        },
+        "$description": "Between a figure and the bar beside it.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Beside the text of a row, and between parts of the page's head.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Beside the page on a narrow window, and between the exhibits.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Inside an exhibit's card.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Above a section, and inside the box that stands for a scene while it loads.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Above and below the start page's headline.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$description": "Below the last section of a page.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      }
+    },
+    "radius": {
+      "part": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "A row of the line, and the box that stands for a scene while it loads.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "card": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "An exhibit's card.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "Every line and edge.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "mark": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "The bar beside a figure.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      }
+    },
+    "depth": {
+      "$extensions": {
+        "qontinui": {
+          "source": "undeclared",
+          "reason": "The site draws no shadow."
+        }
+      }
+    }
+  },
+  "layout": {
+    "breakpoint": {
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 900,
+          "unit": "px"
+        },
+        "$description": "From this width the start page shows its headline and its scene side by side. A media query cannot read a variable, so site.css states the number again; tests/design.test.mjs compares the two.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      }
+    },
+    "size": {
+      "page": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1100,
+          "unit": "px"
+        },
+        "$description": "The greatest width of a page's content.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "figure-min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 140,
+          "unit": "px"
+        },
+        "$description": "The least width of a figure on the counter board.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      },
+      "stamp": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "An inspection stamp.",
+        "$extensions": {
+          "qontinui": {
+            "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+          }
+        }
+      }
+    },
+    "shell": {
+      "bar": {
+        "$extensions": {
+          "qontinui": {
+            "source": "undeclared",
+            "reason": "Nothing stays at the top of the window while the page scrolls."
+          }
+        }
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$extensions": {
+        "qontinui": {
+          "source": "undeclared",
+          "reason": "Nothing of the site itself moves. The scenes are films of @qontinui/studio-scenes, with that package's own timing."
+        }
+      }
+    }
+  },
+  "budgets": {
+    "shell": {
+      "max_pinned_share": {
+        "$extensions": {
+          "qontinui": {
+            "source": "undeclared",
+            "reason": "Nothing stays at the top of the window while the page scrolls."
+          }
+        }
+      }
+    }
+  }
+}

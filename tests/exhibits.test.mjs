@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { collect, guard, hasBundle, verify } from '../scripts/fetch-exhibits.mjs';
+import { bundlesIn, collect, guard, hasBundle, verify } from '../scripts/fetch-exhibits.mjs';
 import { addExhibit, removeExhibit } from '../lib/hub/exhibits.mjs';
 
 const fixture = JSON.parse(readFileSync('fixtures/example-widget.json', 'utf8'));
@@ -78,6 +78,11 @@ describe('exhibit reads (plan D1, A1, AI4.5)', () => {
     } finally {
       rmSync(publicRoot, { recursive: true, force: true });
     }
+  });
+
+  it("never takes public/media/, the site's own pictures, for a launch bundle", async () => {
+    expect([...bundlesIn(['public/media/icons/favicon.svg', 'public/_hub/ui-bridge.js', 'public/probe/index.html', 'README.md', ''])]).toEqual(['probe']);
+    await expect(collect([{ slug: 'media' }], { fetchImpl: stubFetch({}) })).rejects.toThrow(/'media' is a reserved name/);
   });
 
   it('A1 guard: a committed bundle with a retracted record fails the deploy build', () => {

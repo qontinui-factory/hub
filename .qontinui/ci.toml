@@ -15,6 +15,18 @@ name = "install"
 command = ["pnpm", "install", "--frozen-lockfile"]
 
 [[steps]]
+name = "design-kit-install"
+command = ["npm", "ci", "--prefix", "design/kit", "--no-audit", "--no-fund"]
+
+[[steps]]
+name = "style-files-current"
+command = ["design/kit/node_modules/.bin/design-kit", "compile", "--check"]
+
+[[steps]]
+name = "media-declared"
+command = ["design/kit/node_modules/.bin/design-kit", "assets", "check", "--base", "origin/main"]
+
+[[steps]]
 name = "build"
 command = ["pnpm", "run", "build:ci"]
 

@@ -17,6 +17,7 @@ import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { load as loadYaml } from 'js-yaml';
+import { RESERVED } from '../lib/hub/product.mjs';
 import { contentSha256 } from './canonical.mjs';
 
 const API = process.env.HUB_API_BASE ?? 'https://api.qontinui.io/api/v1/public/build-records';
@@ -34,13 +35,16 @@ function touchedSlugs() {
   if ((process.env.HUB_GUARD ?? 'deploy') !== 'pr') return new Set();
   try {
     const out = execFileSync('git', ['diff', '--name-only', 'origin/main...HEAD'], { encoding: 'utf8' });
-    return new Set(
-      out.split('\n').map((f) => f.match(/^public\/([^/]+)\//)?.[1]).filter((s) => s && s !== '_hub'),
-    );
+    return bundlesIn(out.split('\n'));
   } catch (err) {
     console.warn(`warning: could not diff against origin/main (${err.message.split('\n')[0]}); A1 guard warns only`);
     return new Set();
   }
+}
+
+// The launch bundles among these paths: every public/<name>/ but a reserved one.
+export function bundlesIn(paths) {
+  return new Set(paths.map((f) => f.match(/^public\/([^/]+)\//)?.[1]).filter((s) => s && !RESERVED.includes(s)));
 }
 const OUT = process.env.HUB_EXHIBITS_OUT ?? 'src/data/exhibits.json';
 const BUNDLE_PAGES = ['index.html', 'how-it-was-built.html'];
@@ -85,10 +89,13 @@ export function hasBundle(slug, { bundleExists, publicRoot = 'public' } = {}) {
   return complete;
 }
 
-export function checkFeatured(entries) {
+export function checkEntries(entries) {
   for (const [i, e] of entries.entries()) {
     if (e === null || typeof e !== 'object' || Array.isArray(e)) {
       throw new Error(`exhibits.yaml: entry ${i + 1} is not a mapping (write \`- slug: <slug>\`)`);
+    }
+    if (RESERVED.includes(e.slug)) {
+      throw new Error(`exhibits.yaml: '${e.slug}' is a reserved name (lib/hub/product.mjs), not a product: public/${e.slug}/ is no launch bundle`);
     }
     if ('featured' in e && typeof e.featured !== 'boolean') {
       throw new Error(`exhibits.yaml: ${e.slug}: featured must be true or false, not ${JSON.stringify(e.featured)}`);
@@ -104,7 +111,7 @@ export function checkFeatured(entries) {
 }
 
 export async function collect(entries, opts = {}) {
-  checkFeatured(entries);
+  checkEntries(entries);
   const shown = [];
   for (const entry of entries) {
     const snap = await readSnapshot(entry, opts.fetchImpl);

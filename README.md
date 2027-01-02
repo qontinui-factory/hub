@@ -36,6 +36,30 @@ pnpm test
 - Animations are `@qontinui/studio-scenes` scenes, mounted through its own web
   player; this repo draws none of its own.
 
+## Style and media
+
+`design/` records the look of the site and its media files. A picture, icon,
+video or font of the site goes into `public/media/` (`brand/`, `icons/`,
+`images/`, `video/` or `fonts/`) and gets an entry in `design/assets.json`.
+After you add one, or change a value in `design/language.dtcg.json`:
+
+```bash
+npm ci --prefix design/kit
+git add public/media
+design/kit/node_modules/.bin/design-kit assets sync    # fills hashes and sizes
+design/kit/node_modules/.bin/design-kit compile        # writes src/design/ and design/compiled.json
+design/kit/node_modules/.bin/design-kit assets check
+```
+
+The launch pages, `public/<slug>/`, are left out of `design/`: the studio writes
+each one as a finished page, with its own styles and its own record of its files,
+`launch-manifest.json`. That file says which pictures AI made and with what. It
+records no licence, and no origin for the other pictures. design-kit takes every
+folder in `public/` with an `index.html` of its own for such a page, so only
+`hub publish` may make one; the site's own pages come from `src/pages/`. Never
+add, edit or move a file there: `tests/design.test.mjs` compares each page with
+the hashes in its manifest.
+
 ## Studio credential (`hub auth`)
 
 The studio publishes as the operator through qontinui-web. It holds the

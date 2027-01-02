@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "title": "build.qontinui.io",
+  "$comment": "The framework is vite because design-kit has no word for Astro. Astro builds with Vite and serves public/ in the same way, so the media root is the same: public/media/.",
+  "framework": "vite",
+  "identity": {
+    "logo": "undecided",
+    "stands_in": "The words \"Qontinui factory floor\" as text at the top of every page."
+  },
+  "files": [
+    {
+      "path": "public/media/icons/favicon.svg",
+      "category": "icons",
+      "title": "Browser tab icon",
+      "used_for": "The icon in the browser tab on the start page, the tour and the page about the records.",
+      "alt": "The outline of a factory with a saw-tooth roof, light blue on a dark square.",
+      "sha256": "1cc08722efd51228b0ac1014bbee393c2d753e43958246c0f3c279525109ae5b",
+      "bytes": 238,
+      "origin": "unknown",
+      "licence": "unknown",
+      "ai_generated": null,
+      "source": "Added in commit 6eaf16f60de695d5faf9d54594eac464ad6dd6e9 (2026-10-17). The commit does not say who drew it or how."
+    }
+  ],
+  "framework_placed": [],
+  "managed_elsewhere": [],
+  "libraries": [
+    {
+      "kind": "font",
+      "name": "Inter",
+      "family": "Studio Inter",
+      "used_for": "The text inside the scenes. The package @qontinui/studio-scenes brings the three files and their licence text; the build copies them to public/_hub/scenes/fonts/, which git does not track.",
+      "origin": "vendored",
+      "licence": "OFL-1.1",
+      "ai_generated": false
+    }
+  ],
+  "excluded": [
+    {
+      "glob": "public/*/**",
+      "reason": "published_page"
+    }
+  ]
+}

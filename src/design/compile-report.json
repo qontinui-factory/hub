@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "name": "qontinui-hub",
+  "groups": {
+    "color": {
+      "state": "mixed",
+      "leaves": 34,
+      "counts": {
+        "declared": 6,
+        "resolved": 26,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 2
+      }
+    },
+    "type": {
+      "state": "mixed",
+      "leaves": 13,
+      "counts": {
+        "declared": 0,
+        "resolved": 0,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 1,
+        "in_use": 12
+      }
+    },
+    "space": {
+      "state": "mixed",
+      "leaves": 16,
+      "counts": {
+        "declared": 0,
+        "resolved": 0,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 1,
+        "in_use": 15
+      }
+    },
+    "layout": {
+      "state": "mixed",
+      "leaves": 5,
+      "counts": {
+        "declared": 0,
+        "resolved": 0,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 1,
+        "in_use": 4
+      }
+    },
+    "motion": {
+      "state": "undeclared",
+      "leaves": 1,
+      "counts": {
+        "declared": 0,
+        "resolved": 0,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 1
+      }
+    },
+    "states": {
+      "state": "undeclared",
+      "leaves": 0,
+      "counts": {
+        "declared": 0,
+        "resolved": 0,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 0
+      }
+    },
+    "budgets": {
+      "state": "undeclared",
+      "leaves": 1,
+      "counts": {
+        "declared": 0,
+        "resolved": 0,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 1
+      }
+    },
+    "thresholds": {
+      "state": "undeclared",
+      "leaves": 0,
+      "counts": {
+        "declared": 0,
+        "resolved": 0,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 0
+      }
+    },
+    "imagery": {
+      "state": "undeclared",
+      "leaves": 0,
+      "counts": {
+        "declared": 0,
+        "resolved": 0,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 0
+      }
+    },
+    "exceptions": {
+      "state": "undeclared",
+      "leaves": 0,
+      "counts": {
+        "declared": 0,
+        "resolved": 0,
+        "authored": 0,
+        "derived": 0,
+        "undeclared": 0
+      }
+    }
+  },
+  "identity": {
+    "state": "undeclared",
+    "system_fallbacks": [
+      "color.role.accent-text",
+      "color.role.control",
+      "color.role.control-active",
+      "color.role.control-hover",
+      "color.role.control-text",
+      "color.role.field",
+      "color.role.field-text",
+      "type.family.mono"
+    ]
+  },
+  "undeclared": [
+    {
+      "path": "budgets.shell.max_pinned_share",
+      "reason": "Nothing stays at the top of the window while the page scrolls."
+    },
+    {
+      "path": "color.role.control",
+      "reason": "The site draws no button. The play button and the progress bar under a scene belong to the player of @qontinui/studio-scenes."
+    },
+    {
+      "path": "color.role.control-text",
+      "reason": "The site draws no button. The play button and the progress bar under a scene belong to the player of @qontinui/studio-scenes."
+    },
+    {
+      "path": "layout.shell.bar",
+      "reason": "Nothing stays at the top of the window while the page scrolls."
+    },
+    {
+      "path": "motion.duration",
+      "reason": "Nothing of the site itself moves. The scenes are films of @qontinui/studio-scenes, with that package's own timing."
+    },
+    {
+      "path": "space.depth",
+      "reason": "The site draws no shadow."
+    },
+    {
+      "path": "type.family.mono",
+      "reason": "The stylesheet names none. Code shows in the browser's own code typeface."
+    }
+  ],
+  "unverified_provenance": [],
+  "resolved_from": [
+    {
+      "package": "@qontinui/design-tokens",
+      "ref": null,
+      "version": "1.0.0",
+      "sha": null,
+      "label": "@qontinui/design-tokens@1.0.0"
+    }
+  ],
+  "resolved_leaves": [
+    {
+      "path": "color.border.default",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.border.interactive",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.border.strong",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.border.subtle",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.brand.primary",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.brand.secondary",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.brand.success",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.glow.primary",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.glow.secondary",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.glow.success",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.semantic.error",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.semantic.errorMuted",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.semantic.info",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.semantic.infoMuted",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.semantic.success",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.semantic.successMuted",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.semantic.warning",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.semantic.warningMuted",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.surface.active",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.surface.canvas",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.surface.hover",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.surface.raised",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.text.inverse",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.text.muted",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.text.primary",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    },
+    {
+      "path": "color.text.secondary",
+      "source": "resolved(@qontinui/design-tokens@1.0.0)"
+    }
+  ],
+  "derived": [],
+  "imports_shadowed": [],
+  "out_of_band": [
+    {
+      "path": "type.leading.body",
+      "check": "line-height",
+      "value": 1.55,
+      "band": "1.2..1.45 ratio"
+    }
+  ],
+  "next_undeclared_group": "motion",
+  "conditions": {
+    "wide": {
+      "state": "declared",
+      "media": "@media (width >= 900px)",
+      "reason": null,
+      "rules": 18,
+      "undeclared": []
+    },
+    "short": {
+      "state": "undeclared",
+      "media": null,
+      "reason": null,
+      "rules": 4,
+      "undeclared": [
+        "layout.shell.bar",
+        "budgets.shell.max_pinned_share"
+      ]
+    }
+  },
+  "in_use": [
+    {
+      "path": "layout.breakpoint.md",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "layout.size.figure-min",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "layout.size.page",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "layout.size.stamp",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.border.mark",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.border.width",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.radius.card",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.radius.part",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.0-5",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.1",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.1-5",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.10",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.16",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.2",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.2-5",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.3",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.4",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.5",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "space.scale.6",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.family.sans",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.leading.body",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.scale.figure",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.scale.headline-max",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.scale.headline-min",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.scale.label",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.scale.md",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.scale.note",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.tracking.label",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.tracking.name",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.weight.bold",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    },
+    {
+      "path": "type.weight.regular",
+      "source": "in_use(qontinui-factory/hub@2374dbd0335b65342712d1df32f62fd8ae18c669)"
+    }
+  ],
+  "main_colours": [
+    {
+      "path": "color.surface.canvas",
+      "name": "Deep Gray",
+      "used_for": "The background of every page.",
+      "state": "decided",
+      "value": "#111115"
+    },
+    {
+      "path": "color.surface.raised",
+      "name": "Card Gray",
+      "used_for": "The cards that hold the exhibits.",
+      "state": "decided",
+      "value": "#1E1E22"
+    },
+    {
+      "path": "color.brand.primary",
+      "name": "Slate Blue",
+      "used_for": "Links, the edge of the featured exhibit and the bar beside each figure.",
+      "state": "decided",
+      "value": "#4A90D9"
+    },
+    {
+      "path": "color.text.primary",
+      "name": "White",
+      "used_for": "Headings, figures and most text.",
+      "state": "decided",
+      "value": "#FFFFFF"
+    }
+  ],
+  "without": {
+    "color.role.accent-text": "The site sets no text on the accent colour.",
+    "color.role.field": "The site has no text field.",
+    "color.role.field-text": "The site has no text field."
+  }
+}
