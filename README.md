@@ -53,8 +53,10 @@ design/kit/node_modules/.bin/design-kit assets check
 
 The launch pages, `public/<slug>/`, are left out of `design/`: the studio writes
 each one as a finished page, with its own styles and its own manifest, and
-answers for the rights of its pictures. Never edit or move a file there; its
-bytes are checked.
+answers for the rights of its pictures. The check takes every folder in
+`public/` with an `index.html` of its own for such a page. So only `hub publish`
+may make one; the site's own pages come from `src/pages/`. Never edit or move a
+file there; its bytes are checked.
 
 ## Studio credential (`hub auth`)
 
