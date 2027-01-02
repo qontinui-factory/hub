@@ -26,5 +26,25 @@ jobs:
       - run: corepack enable
       - run: node scripts/ci/check_repo.mjs
       - run: pnpm install --frozen-lockfile
+      # design/ records the look and the media files (README.md, "Style and
+      # media"). design-kit has a lock file of its own, so it is no dependency
+      # of the site. It reads the colours from the installed token package, so
+      # these steps come after `pnpm install`.
+      - name: Install design-kit (pinned by design/kit/package-lock.json)
+        run: npm ci --prefix design/kit --no-audit --no-fund
+      - name: Compiled style files are current
+        run: design/kit/node_modules/.bin/design-kit compile --check
+      - name: Every media file is declared
+        # With `--base`, a file that is new since the base branch also needs a
+        # known origin, licence and AI mark. The checkout above has the full
+        # history, so the base is there.
+        env:
+          PR_BASE: ${{ github.base_ref }}
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            pull_request) base="$PR_BASE" ;;
+            *) base=main ;; # a merge candidate, the only push this workflow runs on
+          esac
+          design/kit/node_modules/.bin/design-kit assets check --base "origin/$base"
       - run: pnpm run build:ci
       - run: pnpm test
