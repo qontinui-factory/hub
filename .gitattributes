@@ -7,3 +7,6 @@ src/design/** text eol=lf
 # change a byte of one. These are the text formats among them.
 *.svg -text
 **/video/**/*.json -text
+
+# A launch page records the hash of every file in it, its text files too.
+public/*/** -text
