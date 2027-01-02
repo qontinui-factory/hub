@@ -34,5 +34,10 @@
       "ai_generated": false
     }
   ],
-  "excluded": []
+  "excluded": [
+    {
+      "glob": "public/*/**",
+      "reason": "published_page"
+    }
+  ]
 }
