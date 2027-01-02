@@ -53,11 +53,12 @@ design/kit/node_modules/.bin/design-kit assets check
 
 The launch pages, `public/<slug>/`, are left out of `design/`: the studio writes
 each one as a finished page, with its own styles and its own record of its files,
-`launch-manifest.json`. That file says which pictures AI made. It records no
-origin and no licence. design-kit takes every folder in `public/` with an
-`index.html` of its own for such a page, so only `hub publish` may make one; the
-site's own pages come from `src/pages/`. Never add, edit or move a file there:
-`tests/design.test.mjs` compares each page with the hashes in its manifest.
+`launch-manifest.json`. That file says which pictures AI made and with what. It
+records no licence, and no origin for the other pictures. design-kit takes every
+folder in `public/` with an `index.html` of its own for such a page, so only
+`hub publish` may make one; the site's own pages come from `src/pages/`. Never
+add, edit or move a file there: `tests/design.test.mjs` compares each page with
+the hashes in its manifest.
 
 ## Studio credential (`hub auth`)
 

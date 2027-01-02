@@ -48,6 +48,9 @@ function launchPageProblems() {
     if (manifest?.schema !== 'launch-bundle/1' || !manifest.files) {
       return [`${page}/ has an index.html but no launch-manifest.json with the schema launch-bundle/1, so \`hub publish\` did not make it. Put a page of the site into src/pages/ and its pictures into public/media/.`];
     }
+    if (page !== `public/${manifest.product?.slug}`) {
+      return [`${page}/ holds the launch page of \`${manifest.product?.slug}\`, which belongs in public/${manifest.product?.slug}/. Remove the copy.`];
+    }
     const named = new Map(Object.entries(manifest.files).map(([f, sha]) => [`${page}/${f}`, sha]));
     const sha256 = (f) => createHash('sha256').update(readFileSync(f)).digest('hex');
     return [
@@ -56,7 +59,7 @@ function launchPageProblems() {
         .map((f) => `${f} is not named in ${path}. Remove it; a picture of the site goes into public/media/.`),
       ...[...named]
         .filter(([f, sha]) => !files.includes(f) || sha256(f) !== sha)
-        .map(([f]) => `${f} is missing, or is not the file whose hash ${path} records. Restore it with git; only \`hub publish\` changes a launch page.`),
+        .map(([f]) => `${f} is missing, or is not the file whose hash ${path} records. Delete it and restore it with git; only \`hub publish\` changes a launch page.`),
     ];
   });
 }
