@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "title": "build.qontinui.io",
+  "$comment": "The framework is vite because design-kit has no word for Astro. Astro builds with Vite and serves public/ in the same way, so the media root is the same: public/media/.",
   "framework": "vite",
   "identity": {
     "logo": "undecided",
